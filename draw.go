@@ -247,6 +247,8 @@ func (p *picture) outline(r rect, c Color) {
 
 func draw(s tcell.Screen, g *Game) {
 	sw, sh := s.Size()
+	canvas.begin(s)
+	s = &canvas
 	s.Clear()
 	defer s.Show()
 	if sw < minCols || sh < minLines {
